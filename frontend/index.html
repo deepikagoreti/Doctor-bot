@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Bot - Triage Agent</title>
+    <meta name="description" content="AI-powered medical symptom checker and triage agent.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">🩺</span>
+                <h1>Doctor Bot</h1>
+            </div>
+            <p class="subtitle">AI Symptom Checker & Triage</p>
+        </header>
+
+        <main class="chat-container">
+            <div class="chat-box" id="chat-box">
+                <div class="message bot-message">
+                    <div class="avatar">🤖</div>
+                    <div class="message-content">
+                        <p>Hello. I am Doctor Bot, an AI symptom checker. How are you feeling today? Please describe your symptoms in detail.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <textarea id="symptom-input" placeholder="E.g., I have had a severe headache and fever for 2 days..." rows="3"></textarea>
+                <button id="send-btn" class="primary-btn">
+                    <span>Analyze</span>
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+            </div>
+        </main>
+        
+        <footer class="app-footer">
+            <p><strong>Disclaimer:</strong> Doctor Bot is an AI tool and does not provide professional medical advice, diagnosis, or treatment. Always consult a healthcare provider.</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
