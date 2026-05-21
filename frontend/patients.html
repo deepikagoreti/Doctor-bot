@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Bot - Patients</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon"><i class="fa-solid fa-robot"></i></div>
+                <h2>Doctor Bot</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fa-solid fa-chart-pie"></i> <span>Dashboard</span>
+                </a>
+                <a href="chat.html" class="nav-item">
+                    <i class="fa-solid fa-comment-medical"></i> <span>Chat</span>
+                </a>
+                <a href="patients.html" class="nav-item active">
+                    <i class="fa-solid fa-users"></i> <span>Patients</span>
+                </a>
+                <a href="appointments.html" class="nav-item">
+                    <i class="fa-solid fa-calendar-check"></i> <span>Appointments</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <i class="fa-solid fa-chart-line"></i> <span>Reports</span>
+                </a>
+                <a href="knowledge.html" class="nav-item">
+                    <i class="fa-solid fa-book-medical"></i> <span>Knowledge Base</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fa-solid fa-gear"></i> <span>Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-bottom">
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-sign-out-alt"></i> <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-search">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Search anything...">
+                </div>
+                <div class="header-actions">
+                    <select id="language-select" class="language-dropdown">
+                        <option value="English">English</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Telugu">Telugu</option>
+                    </select>
+                    <div class="header-icon"><i class="fa-regular fa-bell"></i></div>
+                    <div class="user-profile">
+                        <img src="assets/doctor_avatar.png" alt="Dr. Deepika" class="avatar-img">
+                        <div class="user-info">
+                            <span class="user-name">Dr. Deepika</span>
+                            <span class="user-status">Online</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Views Container -->
+            <div class="views-container">
+                <section class="view-section active-view" id="view-patients">
+                    <div class="dashboard-header flex-between">
+                        <h2>Patient Details</h2>
+                        <button class="primary-btn"><i class="fa-solid fa-plus"></i> Add Patient</button>
+                    </div>
+                    <div class="mock-table-container">
+                        <table class="mock-table">
+                            <thead>
+                                <tr>
+                                    <th>Patient Name</th>
+                                    <th>Age/Gender</th>
+                                    <th>Phone</th>
+                                    <th>Diagnosis / Symptoms</th>
+                                    <th>Last Visit</th>
+                                    <th>Next Appt</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <div style="width: 36px; height: 36px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-weight: 600;">AK</div>
+                                            <span style="font-weight: 500;">Anil Kumar</span>
+                                        </div>
+                                    </td>
+                                    <td>45 / M</td>
+                                    <td>+91 9876543210</td>
+                                    <td style="color: var(--text-muted);">Hypertension, Type 2 Diabetes</td>
+                                    <td>Oct 12, 2023</td>
+                                    <td>Oct 26, 2023</td>
+                                    <td><span style="background: #dcfce7; color: #16a34a; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 500;">Active</span></td>
+                                    <td><a href="patient_details.html" class="btn-small" style="background: transparent; border: 1px solid var(--border); text-decoration: none; display: inline-block;">View</a></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <div style="width: 36px; height: 36px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-weight: 600;">SM</div>
+                                            <span style="font-weight: 500;">Sunita Sharma</span>
+                                        </div>
+                                    </td>
+                                    <td>32 / F</td>
+                                    <td>+91 9876543211</td>
+                                    <td style="color: var(--text-muted);">Migraine, Fatigue</td>
+                                    <td>Oct 15, 2023</td>
+                                    <td>Nov 02, 2023</td>
+                                    <td><span style="background: #dcfce7; color: #16a34a; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 500;">Active</span></td>
+                                    <td><a href="patient_details.html" class="btn-small" style="background: transparent; border: 1px solid var(--border); text-decoration: none; display: inline-block;">View</a></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <div style="width: 36px; height: 36px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-weight: 600;">RJ</div>
+                                            <span style="font-weight: 500;">Rahul Jain</span>
+                                        </div>
+                                    </td>
+                                    <td>28 / M</td>
+                                    <td>+91 9876543212</td>
+                                    <td style="color: var(--text-muted);">Asthma</td>
+                                    <td>Sep 28, 2023</td>
+                                    <td>--</td>
+                                    <td><span style="background: #f1f5f9; color: #64748b; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 500;">Inactive</span></td>
+                                    <td><a href="patient_details.html" class="btn-small" style="background: transparent; border: 1px solid var(--border); text-decoration: none; display: inline-block;">View</a></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <div style="width: 36px; height: 36px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-weight: 600;">PV</div>
+                                            <span style="font-weight: 500;">Priya Verma</span>
+                                        </div>
+                                    </td>
+                                    <td>35 / F</td>
+                                    <td>+91 9876543213</td>
+                                    <td style="color: var(--text-muted);">Anemia, General Weakness</td>
+                                    <td>Oct 18, 2023</td>
+                                    <td>Nov 10, 2023</td>
+                                    <td><span style="background: #dcfce7; color: #16a34a; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 500;">Active</span></td>
+                                    <td><a href="patient_details.html" class="btn-small" style="background: transparent; border: 1px solid var(--border); text-decoration: none; display: inline-block;">View</a></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <div style="width: 36px; height: 36px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-weight: 600;">DK</div>
+                                            <span style="font-weight: 500;">Deepak Kumar</span>
+                                        </div>
+                                    </td>
+                                    <td>50 / M</td>
+                                    <td>+91 9876543214</td>
+                                    <td style="color: var(--text-muted);">Lower Back Pain</td>
+                                    <td>Oct 20, 2023</td>
+                                    <td>Oct 25, 2023</td>
+                                    <td><span style="background: #dcfce7; color: #16a34a; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 500;">Active</span></td>
+                                    <td><a href="patient_details.html" class="btn-small" style="background: transparent; border: 1px solid var(--border); text-decoration: none; display: inline-block;">View</a></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <div style="width: 36px; height: 36px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-weight: 600;">NK</div>
+                                            <span style="font-weight: 500;">Neha Kapoor</span>
+                                        </div>
+                                    </td>
+                                    <td>24 / F</td>
+                                    <td>+91 9876543215</td>
+                                    <td style="color: var(--text-muted);">Viral Fever</td>
+                                    <td>Oct 22, 2023</td>
+                                    <td>Oct 24, 2023</td>
+                                    <td><span style="background: #fef3c7; color: #d97706; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 500;">Under Treatment</span></td>
+                                    <td><a href="patient_details.html" class="btn-small" style="background: transparent; border: 1px solid var(--border); text-decoration: none; display: inline-block;">View</a></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <div style="width: 36px; height: 36px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-weight: 600;">MS</div>
+                                            <span style="font-weight: 500;">Manish Singh</span>
+                                        </div>
+                                    </td>
+                                    <td>60 / M</td>
+                                    <td>+91 9876543216</td>
+                                    <td style="color: var(--text-muted);">Arthritis</td>
+                                    <td>Oct 05, 2023</td>
+                                    <td>Nov 05, 2023</td>
+                                    <td><span style="background: #dcfce7; color: #16a34a; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 500;">Active</span></td>
+                                    <td><a href="patient_details.html" class="btn-small" style="background: transparent; border: 1px solid var(--border); text-decoration: none; display: inline-block;">View</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

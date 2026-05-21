@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Bot - Appointments</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon"><i class="fa-solid fa-robot"></i></div>
+                <h2>Doctor Bot</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fa-solid fa-chart-pie"></i> <span>Dashboard</span>
+                </a>
+                <a href="chat.html" class="nav-item">
+                    <i class="fa-solid fa-comment-medical"></i> <span>Chat</span>
+                </a>
+                <a href="patients.html" class="nav-item">
+                    <i class="fa-solid fa-users"></i> <span>Patients</span>
+                </a>
+                <a href="appointments.html" class="nav-item active">
+                    <i class="fa-solid fa-calendar-check"></i> <span>Appointments</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <i class="fa-solid fa-chart-line"></i> <span>Reports</span>
+                </a>
+                <a href="knowledge.html" class="nav-item">
+                    <i class="fa-solid fa-book-medical"></i> <span>Knowledge Base</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fa-solid fa-gear"></i> <span>Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-bottom">
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-sign-out-alt"></i> <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-search">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Search anything...">
+                </div>
+                <div class="header-actions">
+                    <select id="language-select" class="language-dropdown">
+                        <option value="English">English</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Telugu">Telugu</option>
+                    </select>
+                    <div class="header-icon"><i class="fa-regular fa-bell"></i></div>
+                    <div class="user-profile">
+                        <img src="assets/doctor_avatar.png" alt="Dr. Deepika" class="avatar-img">
+                        <div class="user-info">
+                            <span class="user-name">Dr. Deepika</span>
+                            <span class="user-status">Online</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Views Container -->
+            <div class="views-container">
+                <section class="view-section active-view" id="view-appointments">
+                    <div class="dashboard-header flex-between">
+                        <h2>Appointments</h2>
+                        <button class="primary-btn"><i class="fa-solid fa-plus"></i> New Appointment</button>
+                    </div>
+                    <div class="mock-table-container" style="margin-top: 24px;">
+                        <table class="mock-table">
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Date & Time</th>
+                                    <th>Doctor</th>
+                                    <th>Type</th>
+                                    <th>Duration</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <div style="width: 36px; height: 36px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-weight: 600;">AK</div>
+                                            <div>
+                                                <div style="font-weight: 500;">Anil Kumar</div>
+                                                <div style="font-size: 0.8rem; color: var(--text-muted);">+91 9876543210</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Today, 10:30 AM</td>
+                                    <td style="color: var(--text-muted);">Dr. Deepika</td>
+                                    <td>Follow-up</td>
+                                    <td>15 mins</td>
+                                    <td><span style="background: #dcfce7; color: #16a34a; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 500;">Confirmed</span></td>
+                                    <td>
+                                        <button class="btn-small" style="background: transparent; border: 1px solid var(--border); margin-right: 8px;"><i class="fa-solid fa-video"></i></button>
+                                        <button class="btn-small" style="background: transparent; border: 1px solid var(--border);"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <div style="width: 36px; height: 36px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-weight: 600;">SM</div>
+                                            <div>
+                                                <div style="font-weight: 500;">Sunita Sharma</div>
+                                                <div style="font-size: 0.8rem; color: var(--text-muted);">+91 9876543211</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Today, 11:45 AM</td>
+                                    <td style="color: var(--text-muted);">Dr. Deepika</td>
+                                    <td>Initial Consult</td>
+                                    <td>30 mins</td>
+                                    <td><span style="background: #fef3c7; color: #d97706; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 500;">Pending</span></td>
+                                    <td>
+                                        <button class="btn-small" style="background: transparent; border: 1px solid var(--border); margin-right: 8px;"><i class="fa-solid fa-video"></i></button>
+                                        <button class="btn-small" style="background: transparent; border: 1px solid var(--border);"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <div style="width: 36px; height: 36px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-weight: 600;">RJ</div>
+                                            <div>
+                                                <div style="font-weight: 500;">Rahul Jain</div>
+                                                <div style="font-size: 0.8rem; color: var(--text-muted);">+91 9876543212</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Tomorrow, 09:00 AM</td>
+                                    <td style="color: var(--text-muted);">Dr. Deepika</td>
+                                    <td>Review</td>
+                                    <td>15 mins</td>
+                                    <td><span style="background: #dcfce7; color: #16a34a; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 500;">Confirmed</span></td>
+                                    <td>
+                                        <button class="btn-small" style="background: transparent; border: 1px solid var(--border); margin-right: 8px;"><i class="fa-solid fa-video"></i></button>
+                                        <button class="btn-small" style="background: transparent; border: 1px solid var(--border);"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <div style="width: 36px; height: 36px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-weight: 600;">PV</div>
+                                            <div>
+                                                <div style="font-weight: 500;">Priya Verma</div>
+                                                <div style="font-size: 0.8rem; color: var(--text-muted);">+91 9876543213</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Tomorrow, 11:30 AM</td>
+                                    <td style="color: var(--text-muted);">Dr. Deepika</td>
+                                    <td>Follow-up</td>
+                                    <td>20 mins</td>
+                                    <td><span style="background: #fef3c7; color: #d97706; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 500;">Pending</span></td>
+                                    <td>
+                                        <button class="btn-small" style="background: transparent; border: 1px solid var(--border); margin-right: 8px;"><i class="fa-solid fa-video"></i></button>
+                                        <button class="btn-small" style="background: transparent; border: 1px solid var(--border);"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <div style="width: 36px; height: 36px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-weight: 600;">DK</div>
+                                            <div>
+                                                <div style="font-weight: 500;">Deepak Kumar</div>
+                                                <div style="font-size: 0.8rem; color: var(--text-muted);">+91 9876543214</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Tomorrow, 02:00 PM</td>
+                                    <td style="color: var(--text-muted);">Dr. Deepika</td>
+                                    <td>Initial Consult</td>
+                                    <td>45 mins</td>
+                                    <td><span style="background: #dcfce7; color: #16a34a; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 500;">Confirmed</span></td>
+                                    <td>
+                                        <button class="btn-small" style="background: transparent; border: 1px solid var(--border); margin-right: 8px;"><i class="fa-solid fa-video"></i></button>
+                                        <button class="btn-small" style="background: transparent; border: 1px solid var(--border);"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <div style="width: 36px; height: 36px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-weight: 600;">NK</div>
+                                            <div>
+                                                <div style="font-weight: 500;">Neha Kapoor</div>
+                                                <div style="font-size: 0.8rem; color: var(--text-muted);">+91 9876543215</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Oct 24, 10:00 AM</td>
+                                    <td style="color: var(--text-muted);">Dr. Deepika</td>
+                                    <td>Follow-up</td>
+                                    <td>15 mins</td>
+                                    <td><span style="background: #dcfce7; color: #16a34a; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 500;">Confirmed</span></td>
+                                    <td>
+                                        <button class="btn-small" style="background: transparent; border: 1px solid var(--border); margin-right: 8px;"><i class="fa-solid fa-video"></i></button>
+                                        <button class="btn-small" style="background: transparent; border: 1px solid var(--border);"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div style="display: flex; align-items: center; gap: 12px;">
+                                            <div style="width: 36px; height: 36px; border-radius: 50%; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-weight: 600;">MS</div>
+                                            <div>
+                                                <div style="font-weight: 500;">Manish Singh</div>
+                                                <div style="font-size: 0.8rem; color: var(--text-muted);">+91 9876543216</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Nov 05, 03:30 PM</td>
+                                    <td style="color: var(--text-muted);">Dr. Deepika</td>
+                                    <td>Review</td>
+                                    <td>20 mins</td>
+                                    <td><span style="background: #f1f5f9; color: #64748b; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 500;">Scheduled</span></td>
+                                    <td>
+                                        <button class="btn-small" style="background: transparent; border: 1px solid var(--border); margin-right: 8px;"><i class="fa-solid fa-video"></i></button>
+                                        <button class="btn-small" style="background: transparent; border: 1px solid var(--border);"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

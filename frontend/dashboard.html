@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Bot - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon"><i class="fa-solid fa-robot"></i></div>
+                <h2>Doctor Bot</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item active">
+                    <i class="fa-solid fa-chart-pie"></i> <span>Dashboard</span>
+                </a>
+                <a href="chat.html" class="nav-item">
+                    <i class="fa-solid fa-comment-medical"></i> <span>Chat</span>
+                </a>
+                <a href="patients.html" class="nav-item">
+                    <i class="fa-solid fa-users"></i> <span>Patients</span>
+                </a>
+                <a href="appointments.html" class="nav-item">
+                    <i class="fa-solid fa-calendar-check"></i> <span>Appointments</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <i class="fa-solid fa-chart-line"></i> <span>Reports</span>
+                </a>
+                <a href="knowledge.html" class="nav-item">
+                    <i class="fa-solid fa-book-medical"></i> <span>Knowledge Base</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fa-solid fa-gear"></i> <span>Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-bottom">
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-sign-out-alt"></i> <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-search">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Search anything...">
+                </div>
+                <div class="header-actions">
+                    <select id="language-select" class="language-dropdown">
+                        <option value="English">English</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Telugu">Telugu</option>
+                    </select>
+                    <div class="header-icon"><i class="fa-regular fa-bell"></i></div>
+                    <div class="user-profile">
+                        <img src="assets/doctor_avatar.png" alt="Dr. Deepika" class="avatar-img">
+                        <div class="user-info">
+                            <span class="user-name">Dr. Deepika</span>
+                            <span class="user-status">Online</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Views Container -->
+            <div class="views-container">
+                <section class="view-section active-view" id="view-dashboard">
+                    <div class="dashboard-header">
+                        <h2>Good morning, Dr. Deepika ✨</h2>
+                        <p class="text-muted">Here's what's happening today.</p>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-details">
+                                <p>Total Patients</p>
+                                <h3 id="stat-patients">--</h3>
+                                <span class="trend neutral" style="color: var(--text-muted);"><i class="fa-solid fa-minus"></i> <span id="stat-patients-trend">No data</span></span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-details">
+                                <p>Consultations</p>
+                                <h3 id="stat-consultations">--</h3>
+                                <span class="trend neutral" style="color: var(--text-muted);"><i class="fa-solid fa-minus"></i> <span id="stat-consultations-trend">No data</span></span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-details">
+                                <p>Appointments</p>
+                                <h3 id="stat-appointments">--</h3>
+                                <span class="trend neutral" style="color: var(--text-muted);"><i class="fa-solid fa-minus"></i> <span id="stat-appointments-trend">No data</span></span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-details">
+                                <p>Active Chats</p>
+                                <h3 id="stat-chats">--</h3>
+                                <span class="trend neutral" style="color: var(--text-muted);"><i class="fa-solid fa-minus"></i> <span id="stat-chats-trend">No data</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-widgets">
+                        <div class="widget recent-conversations">
+                            <div class="widget-header">
+                                <h3>Recent Conversations</h3>
+                                <a href="chat.html" class="view-all">View all</a>
+                            </div>
+                            <div class="conversation-list" id="dashboard-history-list">
+                                <div class="loading-state">Loading history...</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

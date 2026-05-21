@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Bot - Patient Details</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .patient-profile-header { display: flex; gap: 24px; align-items: center; background: var(--light-surface); padding: 24px; border-radius: var(--radius-xl); border: 1px solid var(--border); margin-bottom: 24px; box-shadow: var(--shadow-sm); }
+        .patient-avatar { width: 80px; height: 80px; border-radius: 50%; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 600; }
+        .patient-info h3 { margin-bottom: 4px; font-size: 1.5rem; }
+        .patient-info p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px; }
+        .patient-tags { display: flex; gap: 8px; }
+        .tag { padding: 4px 12px; border-radius: 12px; font-size: 0.8rem; font-weight: 500; }
+        .tag-blue { background: #e0f2fe; color: #0284c7; }
+        .tag-green { background: #dcfce7; color: #16a34a; }
+        .tag-red { background: #fee2e2; color: #dc2626; }
+        
+        .details-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+        .details-card { background: var(--light-surface); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 24px; box-shadow: var(--shadow-sm); margin-bottom: 24px; }
+        .details-card h4 { font-size: 1.1rem; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+        
+        .info-list { list-style: none; padding: 0; margin: 0; }
+        .info-list li { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); }
+        .info-list li:last-child { border-bottom: none; }
+        .info-list li span { color: var(--text-muted); }
+        .info-list li strong { font-weight: 500; }
+        
+        .vitals-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        .vital-box { background: var(--light-bg); padding: 16px; border-radius: var(--radius-lg); border: 1px solid var(--border); text-align: center; }
+        .vital-box i { font-size: 1.5rem; margin-bottom: 8px; color: var(--primary); }
+        .vital-box p { color: var(--text-muted); font-size: 0.8rem; margin-bottom: 4px; }
+        .vital-box h3 { font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon"><i class="fa-solid fa-robot"></i></div>
+                <h2>Doctor Bot</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fa-solid fa-chart-pie"></i> <span>Dashboard</span>
+                </a>
+                <a href="chat.html" class="nav-item">
+                    <i class="fa-solid fa-comment-medical"></i> <span>Chat</span>
+                </a>
+                <a href="patients.html" class="nav-item active">
+                    <i class="fa-solid fa-users"></i> <span>Patients</span>
+                </a>
+                <a href="appointments.html" class="nav-item">
+                    <i class="fa-solid fa-calendar-check"></i> <span>Appointments</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <i class="fa-solid fa-chart-line"></i> <span>Reports</span>
+                </a>
+                <a href="knowledge.html" class="nav-item">
+                    <i class="fa-solid fa-book-medical"></i> <span>Knowledge Base</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fa-solid fa-gear"></i> <span>Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-bottom">
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-sign-out-alt"></i> <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-search">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Search anything...">
+                </div>
+                <div class="header-actions">
+                    <select id="language-select" class="language-dropdown">
+                        <option value="English">English</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Telugu">Telugu</option>
+                    </select>
+                    <div class="header-icon"><i class="fa-regular fa-bell"></i></div>
+                    <div class="user-profile">
+                        <img src="assets/doctor_avatar.png" alt="Dr. Deepika" class="avatar-img">
+                        <div class="user-info">
+                            <span class="user-name">Dr. Deepika</span>
+                            <span class="user-status">Online</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Views Container -->
+            <div class="views-container">
+                <section class="view-section active-view">
+                    <div class="dashboard-header flex-between" style="margin-bottom: 24px;">
+                        <div style="display: flex; align-items: center; gap: 16px;">
+                            <a href="patients.html" style="color: var(--text-muted); text-decoration: none; font-size: 1.2rem;"><i class="fa-solid fa-arrow-left"></i></a>
+                            <h2>Patient Profile</h2>
+                        </div>
+                        <div style="display: flex; gap: 12px;">
+                            <button class="btn-small" style="background: white; border: 1px solid var(--border);"><i class="fa-solid fa-pen"></i> Edit</button>
+                            <button class="primary-btn"><i class="fa-solid fa-plus"></i> New Consultation</button>
+                        </div>
+                    </div>
+                    
+                    <div class="patient-profile-header">
+                        <div class="patient-avatar">AK</div>
+                        <div class="patient-info">
+                            <h3>Anil Kumar</h3>
+                            <p>Male, 45 Years &bull; Patient ID: PT-9824</p>
+                            <div class="patient-tags">
+                                <span class="tag tag-green">Active</span>
+                                <span class="tag tag-red">Hypertensive</span>
+                                <span class="tag tag-blue">Type 2 Diabetes</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="details-grid">
+                        <div class="main-details">
+                            <div class="details-card">
+                                <h4><i class="fa-solid fa-clipboard-list" style="color: var(--primary);"></i> Medical History & Conditions</h4>
+                                <ul class="info-list">
+                                    <li><span>Primary Diagnosis</span> <strong>Hypertension, Type 2 Diabetes</strong></li>
+                                    <li><span>Allergies</span> <strong>Penicillin (Mild Rash)</strong></li>
+                                    <li><span>Past Surgeries</span> <strong>Appendectomy (2015)</strong></li>
+                                    <li><span>Family History</span> <strong>Father: Heart Disease, Mother: Diabetes</strong></li>
+                                    <li><span>Current Medications</span> <strong>Metformin 500mg, Amlodipine 5mg</strong></li>
+                                </ul>
+                            </div>
+                            
+                            <div class="details-card">
+                                <h4><i class="fa-solid fa-stethoscope" style="color: var(--primary);"></i> Recent Consultations</h4>
+                                <div style="border-left: 2px solid var(--border); margin-left: 12px; padding-left: 20px;">
+                                    <div style="position: relative; margin-bottom: 24px;">
+                                        <div style="position: absolute; left: -27px; top: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--primary);"></div>
+                                        <h5 style="margin-bottom: 4px;">Routine Checkup (Follow-up)</h5>
+                                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;">Oct 12, 2023 &bull; Dr. Deepika</p>
+                                        <p style="font-size: 0.9rem;">Patient reported feeling dizzy in the mornings. Blood pressure elevated (145/90). Advised to reduce sodium intake and adjusted medication.</p>
+                                    </div>
+                                    <div style="position: relative;">
+                                        <div style="position: absolute; left: -27px; top: 0; width: 12px; height: 12px; border-radius: 50%; background: #cbd5e1;"></div>
+                                        <h5 style="margin-bottom: 4px;">Initial Assessment</h5>
+                                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px;">Sep 15, 2023 &bull; Dr. Deepika</p>
+                                        <p style="font-size: 0.9rem;">First visit. Complained of frequent urination and fatigue. Prescribed basic blood work (HbA1c, Fasting Sugar).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="side-details">
+                            <div class="details-card">
+                                <h4><i class="fa-solid fa-heart-pulse" style="color: var(--primary);"></i> Recent Vitals</h4>
+                                <div class="vitals-grid">
+                                    <div class="vital-box">
+                                        <i class="fa-solid fa-droplet" style="color: #ef4444;"></i>
+                                        <p>Blood Pressure</p>
+                                        <h3>145/90</h3>
+                                    </div>
+                                    <div class="vital-box">
+                                        <i class="fa-solid fa-heart" style="color: #ec4899;"></i>
+                                        <p>Heart Rate</p>
+                                        <h3>82 bpm</h3>
+                                    </div>
+                                    <div class="vital-box">
+                                        <i class="fa-solid fa-weight-scale" style="color: #f59e0b;"></i>
+                                        <p>Weight</p>
+                                        <h3>78 kg</h3>
+                                    </div>
+                                    <div class="vital-box">
+                                        <i class="fa-solid fa-temperature-half" style="color: #3b82f6;"></i>
+                                        <p>Temperature</p>
+                                        <h3>98.4 &deg;F</h3>
+                                    </div>
+                                </div>
+                                <p style="font-size: 0.75rem; color: var(--text-muted); text-align: center; margin-top: 12px;">Last recorded: Oct 12, 2023</p>
+                            </div>
+
+                            <div class="details-card">
+                                <h4><i class="fa-solid fa-address-card" style="color: var(--primary);"></i> Personal Information</h4>
+                                <ul class="info-list">
+                                    <li><span>Phone</span> <strong>+91 9876543210</strong></li>
+                                    <li><span>Email</span> <strong>anil.k@email.com</strong></li>
+                                    <li><span>Blood Group</span> <strong>O+</strong></li>
+                                    <li style="flex-direction: column; align-items: flex-start; gap: 8px;">
+                                        <span>Address</span>
+                                        <strong style="line-height: 1.5;">123, Rose Villa, Jubilee Hills,<br>Hyderabad, TS 500033</strong>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Bot - Knowledge Base</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .kb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 24px; }
+        .kb-card { background: var(--light-surface); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 24px; text-align: center; cursor: pointer; transition: 0.2s; box-shadow: var(--shadow-sm); }
+        .kb-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--primary-light); }
+        .kb-icon { width: 64px; height: 64px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 16px; }
+        .kb-card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+        .kb-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 16px; }
+        .kb-lang { font-size: 0.75rem; color: var(--primary); font-weight: 600; }
+        .filter-bar { display: flex; gap: 16px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon"><i class="fa-solid fa-robot"></i></div>
+                <h2>Doctor Bot</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fa-solid fa-chart-pie"></i> <span>Dashboard</span>
+                </a>
+                <a href="chat.html" class="nav-item">
+                    <i class="fa-solid fa-comment-medical"></i> <span>Chat</span>
+                </a>
+                <a href="patients.html" class="nav-item">
+                    <i class="fa-solid fa-users"></i> <span>Patients</span>
+                </a>
+                <a href="appointments.html" class="nav-item">
+                    <i class="fa-solid fa-calendar-check"></i> <span>Appointments</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <i class="fa-solid fa-chart-line"></i> <span>Reports</span>
+                </a>
+                <a href="knowledge.html" class="nav-item active">
+                    <i class="fa-solid fa-book-medical"></i> <span>Knowledge Base</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fa-solid fa-gear"></i> <span>Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-bottom">
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-sign-out-alt"></i> <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-search">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Search anything...">
+                </div>
+                <div class="header-actions">
+                    <select id="language-select" class="language-dropdown">
+                        <option value="English">English</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Telugu">Telugu</option>
+                    </select>
+                    <div class="header-icon"><i class="fa-regular fa-bell"></i></div>
+                    <div class="user-profile">
+                        <img src="assets/doctor_avatar.png" alt="Dr. Deepika" class="avatar-img">
+                        <div class="user-info">
+                            <span class="user-name">Dr. Deepika</span>
+                            <span class="user-status">Online</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Views Container -->
+            <div class="views-container">
+                <section class="view-section active-view" id="view-knowledge">
+                    <div class="dashboard-header flex-between">
+                        <h2>Knowledge Base</h2>
+                        <button class="primary-btn"><i class="fa-solid fa-plus"></i> Add Article</button>
+                    </div>
+                    
+                    <div class="filter-bar">
+                        <select class="outline-select" style="padding:10px; border-radius:8px; border:1px solid var(--border); outline:none;"><option>All Categories</option></select>
+                        <select class="outline-select" style="padding:10px; border-radius:8px; border:1px solid var(--border); outline:none;"><option>All Languages</option></select>
+                    </div>
+
+                    <div class="kb-grid">
+                        <div class="kb-card">
+                            <div class="kb-icon" style="background: #e0f2fe; color: #0284c7;"><i class="fa-solid fa-virus-covid"></i></div>
+                            <h3>COVID-19 Guidelines</h3>
+                            <p>Latest triage protocols and symptom checks for COVID-19 variations.</p>
+                            <span class="kb-lang"><i class="fa-solid fa-language"></i> EN, HI, TE</span>
+                        </div>
+                        <div class="kb-card">
+                            <div class="kb-icon" style="background: #dcfce7; color: #16a34a;"><i class="fa-solid fa-heart-pulse"></i></div>
+                            <h3>Hypertension Management</h3>
+                            <p>Standard guidelines for assessing blood pressure concerns.</p>
+                            <span class="kb-lang"><i class="fa-solid fa-language"></i> EN, HI</span>
+                        </div>
+                        <div class="kb-card">
+                            <div class="kb-icon" style="background: #fef3c7; color: #d97706;"><i class="fa-solid fa-child"></i></div>
+                            <h3>Pediatric Fever</h3>
+                            <p>Assessment criteria for fever in children under 12 years.</p>
+                            <span class="kb-lang"><i class="fa-solid fa-language"></i> EN, TE</span>
+                        </div>
+                        <div class="kb-card">
+                            <div class="kb-icon" style="background: #fee2e2; color: #dc2626;"><i class="fa-solid fa-truck-medical"></i></div>
+                            <h3>Emergency Protocols</h3>
+                            <p>Keywords and triggers requiring immediate emergency escalation.</p>
+                            <span class="kb-lang"><i class="fa-solid fa-language"></i> EN</span>
+                        </div>
+                        <div class="kb-card">
+                            <div class="kb-icon" style="background: #f3e8ff; color: #9333ea;"><i class="fa-solid fa-brain"></i></div>
+                            <h3>Mental Health Screening</h3>
+                            <p>Initial assessment criteria for anxiety and depression symptoms.</p>
+                            <span class="kb-lang"><i class="fa-solid fa-language"></i> EN, HI</span>
+                        </div>
+                        <div class="kb-card">
+                            <div class="kb-icon" style="background: #ccfbf1; color: #0d9488;"><i class="fa-solid fa-lungs"></i></div>
+                            <h3>Respiratory Infections</h3>
+                            <p>Differentiating between common cold, flu, and severe infections.</p>
+                            <span class="kb-lang"><i class="fa-solid fa-language"></i> EN, HI, TE</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

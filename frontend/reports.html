@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Bot - Reports</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon"><i class="fa-solid fa-robot"></i></div>
+                <h2>Doctor Bot</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fa-solid fa-chart-pie"></i> <span>Dashboard</span>
+                </a>
+                <a href="chat.html" class="nav-item">
+                    <i class="fa-solid fa-comment-medical"></i> <span>Chat</span>
+                </a>
+                <a href="patients.html" class="nav-item">
+                    <i class="fa-solid fa-users"></i> <span>Patients</span>
+                </a>
+                <a href="appointments.html" class="nav-item">
+                    <i class="fa-solid fa-calendar-check"></i> <span>Appointments</span>
+                </a>
+                <a href="reports.html" class="nav-item active">
+                    <i class="fa-solid fa-chart-line"></i> <span>Reports</span>
+                </a>
+                <a href="knowledge.html" class="nav-item">
+                    <i class="fa-solid fa-book-medical"></i> <span>Knowledge Base</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fa-solid fa-gear"></i> <span>Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-bottom">
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-sign-out-alt"></i> <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-search">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Search anything...">
+                </div>
+                <div class="header-actions">
+                    <select id="language-select" class="language-dropdown">
+                        <option value="English">English</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Telugu">Telugu</option>
+                    </select>
+                    <div class="header-icon"><i class="fa-regular fa-bell"></i></div>
+                    <div class="user-profile">
+                        <img src="assets/doctor_avatar.png" alt="Dr. Deepika" class="avatar-img">
+                        <div class="user-info">
+                            <span class="user-name">Dr. Deepika</span>
+                            <span class="user-status">Online</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Views Container -->
+            <div class="views-container">
+                <section class="view-section active-view" id="view-reports">
+                    <div class="dashboard-header flex-between">
+                        <h2>Reports & Analytics</h2>
+                        <select class="outline-select" style="padding:8px; border-radius:8px; border:1px solid #e2e8f0; outline:none;"><option>This Month</option></select>
+                    </div>
+                    <div class="reports-container">
+                        <div class="stats-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+                            <div class="stat-card">
+                                <div class="stat-details">
+                                    <p>Total Consultations</p>
+                                    <h3>1,245</h3>
+                                    <span class="trend positive" style="color: #10b981;"><i class="fa-solid fa-arrow-trend-up"></i> +12% this month</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-details">
+                                    <p>New Patients</p>
+                                    <h3>342</h3>
+                                    <span class="trend positive" style="color: #10b981;"><i class="fa-solid fa-arrow-trend-up"></i> +5% this month</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-details">
+                                    <p>Avg. Response Time</p>
+                                    <h3>1.2s</h3>
+                                    <span class="trend positive" style="color: #10b981;"><i class="fa-solid fa-arrow-trend-down"></i> -0.3s improvement</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="reports-grid" style="display:flex; gap:24px; margin-top: 24px;">
+                            <div class="report-card widget" style="flex: 2; padding: 24px; background: var(--light-surface); border: 1px solid var(--border); border-radius: var(--radius-xl);">
+                                <h3 style="margin-bottom: 16px;">Consultation Demographics</h3>
+                                <div style="height: 250px; background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%); border-radius: 12px; display: flex; align-items: flex-end; justify-content: space-around; padding: 20px;">
+                                    <div style="width: 40px; height: 60%; background: var(--primary); border-radius: 4px 4px 0 0;"></div>
+                                    <div style="width: 40px; height: 85%; background: var(--primary); border-radius: 4px 4px 0 0;"></div>
+                                    <div style="width: 40px; height: 40%; background: var(--primary); border-radius: 4px 4px 0 0;"></div>
+                                    <div style="width: 40px; height: 70%; background: var(--primary); border-radius: 4px 4px 0 0;"></div>
+                                    <div style="width: 40px; height: 90%; background: var(--primary); border-radius: 4px 4px 0 0;"></div>
+                                </div>
+                            </div>
+                            <div class="report-card widget" style="flex: 1; padding: 24px; background: var(--light-surface); border: 1px solid var(--border); border-radius: var(--radius-xl);">
+                                <h3 style="margin-bottom: 16px;">Top Symptoms</h3>
+                                <ul style="list-style: none; padding: 0; margin: 0;">
+                                    <li style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border);"><span>Fever</span> <strong>35%</strong></li>
+                                    <li style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border);"><span>Cough</span> <strong>28%</strong></li>
+                                    <li style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border);"><span>Headache</span> <strong>20%</strong></li>
+                                    <li style="display: flex; justify-content: space-between; padding: 12px 0;"><span>Fatigue</span> <strong>17%</strong></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
